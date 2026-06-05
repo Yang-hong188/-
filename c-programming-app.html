@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>程序设计基础（C语言）- 错题库</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;min-height:100vh;color:#333}
+
+/* Header */
+.header{background:linear-gradient(135deg,#1a73e8 0%,#0d47a1 100%);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.15);position:sticky;top:0;z-index:100}
+.header h1{font-size:20px;font-weight:600}
+.header .subtitle{font-size:12px;opacity:.85;margin-top:2px}
+
+/* Module Tabs */
+.module-tabs{display:flex;background:#fff;border-bottom:1px solid #e0e0e0;position:sticky;top:70px;z-index:99}
+.module-tab{flex:1;padding:12px 8px;text-align:center;cursor:pointer;font-size:15px;font-weight:600;color:#666;border-bottom:3px solid transparent;transition:all .2s;user-select:none}
+.module-tab:hover{color:#1a73e8}
+.module-tab.active{color:#1a73e8;border-bottom-color:#1a73e8}
+.module-tab.real{background:#fff8e1}
+.module-tab.practice{background:#e8f5e9}
+
+/* Sub Tabs */
+.sub-tabs{display:flex;background:#fafafa;border-bottom:1px solid #eee;position:sticky;top:117px;z-index:98}
+.sub-tab{flex:1;padding:10px 6px;text-align:center;cursor:pointer;font-size:13px;color:#888;border-bottom:2px solid transparent;transition:all .2s;user-select:none}
+.sub-tab:hover{color:#333}
+.sub-tab.active{color:#1a73e8;border-bottom-color:#1a73e8;font-weight:600}
+.sub-tab .badge{display:inline-block;background:#e53935;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px;font-weight:600;min-width:18px;text-align:center}
+
+/* Main */
+.main{max-width:960px;margin:0 auto;padding:20px 16px}
+.view{display:none}
+.view.active{display:block}
+
+/* Cards */
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* Chapter Grid */
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.chapter-card{background:#fff;border-radius:12px;padding:18px;cursor:pointer;border:2px solid transparent;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chapter-card:hover{border-color:#1a73e8;transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,115,232,.15)}
+.chapter-card .ch-num{font-size:26px;font-weight:700;color:#1a73e8}
+.chapter-card .ch-title{font-size:13px;color:#666;margin-top:4px}
+.chapter-card .ch-meta{font-size:12px;color:#999;margin-top:8px}
+
+/* Question */
+.question-card{background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.q-type{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:500}
+.q-type.single{background:#e3f2fd;color:#1565c0}
+.q-type.fill{background:#fff3e0;color:#e65100}
+.q-text{font-size:16px;line-height:1.7;margin-bottom:16px;color:#222}
+.q-text pre{background:#f5f5f5;padding:10px 14px;border-radius:6px;font-family:Consolas,"Courier New",monospace;font-size:14px;margin:8px 0;overflow-x:auto;white-space:pre-wrap}
+.q-options{list-style:none}
+.q-option{padding:12px 16px;margin:6px 0;border:2px solid #e8e8e8;border-radius:8px;cursor:pointer;transition:all .15s;font-size:15px;display:flex;align-items:center;gap:10px}
+.q-option:hover{border-color:#90caf9;background:#f5f9ff}
+.q-option.selected{border-color:#1a73e8;background:#e8f0fe}
+.q-option.correct{border-color:#4caf50;background:#e8f5e9}
+.q-option.wrong{border-color:#f44336;background:#ffebee}
+.q-option .letter{width:28px;height:28px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex-shrink:0}
+.q-option.selected .letter{background:#1a73e8;color:#fff}
+.q-option.correct .letter{background:#4caf50;color:#fff}
+.q-option.wrong .letter{background:#f44336;color:#fff}
+.source-tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+.source-tag.real{background:#fff8e1;color:#f57f17;border:1px solid #ffcc02}
+.source-tag.practice{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-primary{background:#1a73e8;color:#fff}.btn-primary:hover{background:#1557b0}
+.btn-success{background:#4caf50;color:#fff}.btn-success:hover{background:#388e3c}
+.btn-danger{background:#f44336;color:#fff}.btn-danger:hover{background:#d32f2f}
+.btn-outline{background:#fff;color:#1a73e8;border:1.5px solid #1a73e8}.btn-outline:hover{background:#e8f0fe}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-sm{padding:6px 14px;font-size:13px}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* Result */
+.result-box{margin-top:12px;padding:14px 18px;border-radius:8px;font-size:14px;line-height:1.7;display:none}
+.result-box.show{display:block}
+.result-box.correct{background:#e8f5e9;border:1px solid #a5d6a7}
+.result-box.wrong{background:#ffebee;border:1px solid #ef9a9a}
+.result-box .explanation{margin-top:6px;color:#555;font-size:13px}
+
+/* Wrong List */
+.wrong-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0f0f0;gap:12px;flex-wrap:wrap}
+.wrong-item:hover{background:#fafafa}
+.wrong-item .w-info{flex:1;min-width:0}
+.wrong-item .w-chapter{font-size:11px;color:#1a73e8;font-weight:500}
+.wrong-item .w-text{font-size:14px;color:#333;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrong-item .w-count{display:flex;align-items:center;gap:4px;background:#ffebee;color:#c62828;padding:5px 10px;border-radius:14px;font-size:13px;font-weight:600;white-space:nowrap}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:12px;padding:18px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stat-card .stat-num{font-size:36px;font-weight:700;color:#1a73e8}
+.stat-card .stat-label{font-size:13px;color:#888;margin-top:4px}
+.stat-card.warn .stat-num{color:#e53935}
+.progress-bar{height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden;margin-top:8px}
+.progress-bar .fill{height:100%;border-radius:4px;transition:width .4s}
+.fill.blue{background:#1a73e8}.fill.green{background:#4caf50}.fill.red{background:#e53935}
+
+/* Filter Bar */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.filter-bar select{padding:8px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;cursor:pointer}
+.filter-bar .count{font-size:13px;color:#888}
+
+/* Empty */
+.empty{text-align:center;padding:60px 20px;color:#999}
+.empty .icon{font-size:64px;margin-bottom:16px}
+.empty .text{font-size:16px}
+
+/* Toast */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 24px;border-radius:20px;font-size:14px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* Redo */
+.redo-header{background:#fff3e0;border:1px solid #ffcc80;border-radius:8px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.redo-header .info{font-size:14px;color:#e65100}
+
+/* Responsive */
+@media(max-width:600px){
+  .header h1{font-size:17px}
+  .module-tab{font-size:13px;padding:10px 4px}
+  .sub-tab{font-size:12px;padding:8px 4px}
+  .chapter-grid{grid-template-columns:repeat(2,1fr)}
+  .q-text{font-size:14px}
+  .q-option{font-size:13px;padding:10px 12px}
+}
+
+/* Modal overlay */
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center}
+.overlay .modal{background:#fff;border-radius:12px;padding:24px;max-width:600px;width:90%;max-height:80vh;overflow-y:auto}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>📘 程序设计基础（C语言）错题库</h1>
+    <div class="subtitle">深圳大学 · 杨艳丽 主讲 · 2025秋</div>
+  </div>
+</div>
+
+<div class="module-tabs">
+  <div class="module-tab real active" data-module="real">📋 真题</div>
+  <div class="module-tab practice" data-module="practice">📝 模拟题</div>
+</div>
+
+<div class="sub-tabs" id="subTabs">
+  <div class="sub-tab active" data-subview="home">📖 课程目录</div>
+  <div class="sub-tab" data-subview="practice">📝 章节练习</div>
+  <div class="sub-tab" data-subview="wrong">❌ 错题库 <span class="badge" id="wrongBadge" style="display:none">0</span></div>
+  <div class="sub-tab" data-subview="stats">📊 学习统计</div>
+</div>
+
+<div class="main">
+  <!-- ===== HOME ===== -->
+  <div id="view-home" class="view active">
+    <div class="card" style="margin-bottom:16px">
+      <h3 id="homeTitle">👋 真题模块</h3>
+      <p style="color:#666;font-size:14px;line-height:1.7" id="homeDesc">
+        收录 UOOC 平台<strong>程序设计基础（C语言）</strong>真实考试/测验题目。点击章节开始练习，做错的题自动进入错题库，再次做错累计次数。
+      </p>
+    </div>
+    <div class="chapter-grid" id="chapterGrid"></div>
+  </div>
+
+  <!-- ===== PRACTICE ===== -->
+  <div id="view-practice" class="view">
+    <div class="filter-bar">
+      <select id="chapterFilter"><option value="all">全部章节</option></select>
+      <span class="count" id="practiceCount"></span>
+    </div>
+    <div id="practiceList"></div>
+    <div style="text-align:center;padding:20px" id="practicePagination"></div>
+  </div>
+
+  <!-- ===== WRONG ===== -->
+  <div id="view-wrong" class="view">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+      <h3 style="font-size:18px">❌ 错题库</h3>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary btn-sm" onclick="startRedo()">🔄 重做全部</button>
+        <button class="btn btn-outline btn-sm" onclick="exportWrong()">📤 导出</button>
+        <button class="btn btn-danger btn-sm" onclick="clearWrong()">🗑 清空</button>
+      </div>
+    </div>
+    <div id="wrongList"></div>
+    <div id="wrongEmpty" class="empty" style="display:none">
+      <div class="icon">🎉</div><div class="text">错题库为空，继续保持！</div>
+    </div>
+  </div>
+
+  <!-- ===== REDO ===== -->
+  <div id="view-redo" class="view">
+    <div class="redo-header">
+      <span class="info">🔄 正在重做错题 — 做错会累计错误次数</span>
+      <button class="btn btn-outline btn-sm" onclick="exitRedo()">↩ 返回错题库</button>
+    </div>
+    <div id="redoList"></div>
+    <div style="text-align:center;padding:20px">
+      <button class="btn btn-success" id="redoSubmitAll" onclick="submitAllRedo()">✅ 提交全部答案</button>
+    </div>
+  </div>
+
+  <!-- ===== STATS ===== -->
+  <div id="view-stats" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card"><h3 style="margin-bottom:16px">📈 各章节完成情况</h3><div id="chapterStats"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== QUESTION BANKS ====================
+
+// ---- 模拟题 (109 questions, from existing bank) ----
+const practiceQuestions = [
+{ id:"p1-1", chapter:1, chapterName:"C语言程序设计基础", type:"single", difficulty:1,
+  question:"C语言属于哪一类计算机语言？",
+  options:["A. 机器语言","B. 汇编语言","C. 高级语言","D. 第四代语言"],
+  answer:"C", explanation:"C语言是高级程序设计语言，同时也具备低级语言特性（如指针），被称为'中级语言'。" },
+{ id:"p1-2", chapter:1, chapterName:"C语言程序设计基础", type:"tf", difficulty:1,
+  question:"在计算机内一切信息的存取、传输和处理都是以二进制形式进行的。",
+  answer:"T", explanation:"计算机内部所有信息（指令、数据等）都以二进制形式存储和处理。" },
+{ id:"p1-3", chapter:1, chapterName:"C语言程序设计基础", type:"single", difficulty:1,
+  question:"C语言程序能在不同操作系统下运行，这说明了C语言的什么特性？",
+  options:["A. 高效性","B. 可移植性","C. 灵活性","D. 结构化"],
+  answer:"B", explanation:"C语言能在不同操作系统运行，说明具有良好的可移植性。" },
+{ id:"p1-4", chapter:1, chapterName:"C语言程序设计基础", type:"single", difficulty:1,
+  question:"编写C程序的正确步骤依次是？",
+  options:["A. 编译→编辑→链接→调试","B. 编辑→编译→链接→调试","C. 编辑→链接→编译→调试","D. 调试→编辑→编译→链接"],
+  answer:"B", explanation:"C程序开发流程：编辑源代码(.c)→编译(.obj)→链接(.exe)→调试运行。" },
+{ id:"p1-5", chapter:1, chapterName:"C语言程序设计基础", type:"tf", difficulty:1,
+  question:"C语言程序总是从main()函数开始执行。",
+  answer:"T", explanation:"C语言规定程序执行入口是main()函数。" },
+{ id:"p1-6", chapter:1, chapterName:"C语言程序设计基础", type:"tf", difficulty:1,
+  question:"C语言程序中的注释不会影响程序的执行效率。",
+  answer:"T", explanation:"注释在编译时被忽略，不生成目标代码。" },
+{ id:"p1-7", chapter:1, chapterName:"C语言程序设计基础", type:"multi", difficulty:1,
+  question:"以下哪些是C语言的特点？（多选）",
+  options:["A. 语言简洁、使用灵活","B. 运算符丰富","C. 可以直接操作硬件","D. 可移植性好"],
+  answer:"ABCD", explanation:"C语言具有简洁灵活、运算符丰富、能操作硬件、可移植性好等特点。" },
+{ id:"p1-8", chapter:1, chapterName:"C语言程序设计基础", type:"tf", difficulty:1,
+  question:"汇编语言是面向机器的低级语言，不同CPU的汇编语言是相同的。",
+  answer:"F", explanation:"不同CPU架构（x86、ARM等）的汇编指令集不同。" },
+{ id:"p1-9", chapter:1, chapterName:"C语言程序设计基础", type:"single", difficulty:1,
+  question:"以下哪种语言属于编译型语言？",
+  options:["A. Python","B. JavaScript","C. C语言","D. PHP"],
+  answer:"C", explanation:"C语言是编译型语言。Python、JavaScript、PHP是解释型语言。" },
+
+{ id:"p2-1", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"tf", difficulty:1,
+  question:"#define NUM 100; 是正确的符号常量定义方式。",
+  answer:"F", explanation:"#define定义常量末尾不能加分号，正确写法 #define NUM 100。" },
+{ id:"p2-2", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"tf", difficulty:1,
+  question:"'m'和\"m\"在C语言中都表示字符型常量。",
+  answer:"F", explanation:"'m'是字符常量，\"m\"是字符串常量（含'\\0'），类型不同。" },
+{ id:"p2-3", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+  question:"sizeof(double)在C语言中是一个什么类型的表达式？",
+  options:["A. 双精度型表达式","B. 整型表达式","C. 函数调用","D. 非法表达式"],
+  answer:"B", explanation:"sizeof是运算符，返回数据类型字节数，是一个整型值。" },
+{ id:"p2-4", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:2,
+  question:"设有int a=3,b=4; 表达式 a+++b 的值是？",
+  options:["A. 7","B. 8","C. 编译错误","D. 9"],
+  answer:"A", explanation:"编译器贪心法解析 a+++b 为 (a++)+b = 3+4 = 7。" },
+{ id:"p2-5", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+  question:"以下哪个是C语言中合法的标识符？",
+  options:["A. 2sum","B. _count","C. float","D. a-b"],
+  answer:"B", explanation:"标识符以字母或下划线开头。2sum数字开头非法，float是关键字，a-b含减号。" },
+{ id:"p2-6", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:2,
+  question:"设有int a=5,b=2; float c=a/b; 后c的值是？",
+  options:["A. 2.5","B. 2.0","C. 2","D. 编译错误"],
+  answer:"B", explanation:"整数除法a/b=2，赋值给float后c=2.0。" },
+{ id:"p2-7", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:2,
+  question:"表达式 5/2+5%2 的值是？",
+  options:["A. 3.5","B. 3","C. 2","D. 2.5"],
+  answer:"B", explanation:"5/2=2（整数除法），5%2=1（取余），2+1=3。" },
+{ id:"p2-8", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"tf", difficulty:1,
+  question:"C语言中int类型变量在内存中一定占4个字节。",
+  answer:"F", explanation:"int字节数取决于编译器和系统，C标准只规定至少2字节。" },
+{ id:"p2-9", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:2,
+  question:"设有int a=3; 表达式 a+=a-=a*a 执行后a的值是？",
+  options:["A. -12","B. -3","C. 0","D. -9"],
+  answer:"A", explanation:"a-=a*a得a=3-9=-6，a+=(-6)得a=-12。" },
+{ id:"p2-10", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:2,
+  question:"以下程序输出是？\nint a=5,b=3;\nprintf(\"%d\",a++ + ++b);",
+  options:["A. 8","B. 9","C. 10","D. 7"],
+  answer:"B", explanation:"a++取5再自增，++b先自增再取4，5+4=9。" },
+
+{ id:"p3-1", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+  question:"C语言中用于结构化程序设计的3种基本结构是什么？",
+  options:["A. 顺序结构、选择结构、循环结构","B. 主程序、子程序、函数结构","C. 输入、处理、输出结构","D. 顺序、嵌套、递归结构"],
+  answer:"A", explanation:"结构化程序设计的三种基本结构：顺序、选择（分支）、循环。" },
+{ id:"p3-2", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:2,
+  question:"执行以下程序段后输出结果是什么？\nint x=011;\nprintf(\"%d\", ++x);",
+  options:["A. 11","B. 9","C. 10","D. 12"],
+  answer:"C", explanation:"011是八进制=9，++x先自增为10再输出。" },
+{ id:"p3-3", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:2,
+  question:"已知int a,b; scanf(\"%d%d\",&a,&b); 不能作为输入分隔符的是？",
+  options:["A. 逗号,","B. 空格","C. 回车","D. Tab键"],
+  answer:"A", explanation:"scanf默认以空白字符分隔。逗号不是默认分隔符。" },
+{ id:"p3-4", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:2,
+  question:"scanf(\"a=%d,b=%f\",&a,&b); 欲将25和2.5赋给a和b，正确输入是？",
+  options:["A. 25 2.5","B. 25,2.5","C. a=25,b=2.5","D. a=25 b=2.5"],
+  answer:"C", explanation:"格式串中有普通字符，输入时必须原样输入。" },
+{ id:"p3-5", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+  question:"printf(\"%%d\")的输出是？",
+  options:["A. %d","B. %%d","C. d","D. 编译错误"],
+  answer:"A", explanation:"%% 是printf中转义输出百分号。" },
+{ id:"p3-6", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"tf", difficulty:2,
+  question:"使用scanf(\"%c\",&ch); 输入时，空格和回车也会被当作有效字符读入。",
+  answer:"T", explanation:"%c会读入任何字符。跳过空白可在%c前加空格: scanf(\" %c\",&ch)。" },
+
+{ id:"p4-1", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:1,
+  question:"在C语言中，if语句的条件表达式可以是？",
+  options:["A. 只能是关系表达式","B. 只能是逻辑表达式","C. 任意表达式","D. 只能是整型表达式"],
+  answer:"C", explanation:"if条件可以是任意表达式，0为假、非0为真。" },
+{ id:"p4-2", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:2,
+  question:"以下程序段输出是？\nint x=2,y=1;\nif(x=0) y=3;\nelse y=5;\nprintf(\"%d\",y);",
+  options:["A. 3","B. 5","C. 1","D. 0"],
+  answer:"B", explanation:"if(x=0)是赋值，值为0（假），执行else分支。" },
+{ id:"p4-3", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:2,
+  question:"switch后的表达式不能是以下哪种类型？",
+  options:["A. 整型","B. 字符型","C. 枚举类型","D. 浮点型"],
+  answer:"D", explanation:"switch表达式必须是整型、字符型或枚举类型，不能是浮点型。" },
+{ id:"p4-4", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:2,
+  question:"执行以下程序后输出？\nint a=2;\nswitch(a){\n case 1:printf(\"A\");\n case 2:printf(\"B\");\n case 3:printf(\"C\");break;\n default:printf(\"D\");\n}",
+  options:["A. B","B. BC","C. BCD","D. C"],
+  answer:"B", explanation:"匹配case 2输出B，无break继续执行case 3输出C，遇break跳出。" },
+{ id:"p4-5", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:1,
+  question:"能正确表示'a'≤ch≤'z'的C语言表达式是？",
+  options:["A. 'a'<=ch<='z'","B. ch>='a'&&ch<='z'","C. ch>='a'||ch<='z'","D. 'a'<=ch&&ch<='z'"],
+  answer:"B", explanation:"C语言不支持连续比较，必须用&&连接。B和D逻辑等价。" },
+
+{ id:"p5-1", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:1,
+  question:"以下关于当型循环和直到型循环描述不正确的是？",
+  options:["A. 当型循环先判断后执行","B. 直到型循环至少执行一次","C. 直到型循环可能一次都不执行","D. while是当型循环"],
+  answer:"C", explanation:"直到型(do-while)先执行后判断，至少执行一次。当型(while)可能0次。" },
+{ id:"p5-2", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:2,
+  question:"以下程序段输出是？\nint k=11;\nwhile(--k) printf(\"%d,\",k);",
+  options:["A. 10,9,8,7,6,5,4,3,2,1,","B. 10,9,8,7,6,5,4,3,2,1,0,","C. 10-1","D. 11,10,...1,"],
+  answer:"A", explanation:"每次--k后判断。k=11→10输出，最后一次k=1输出后--k得0退出。" },
+{ id:"p5-3", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:2,
+  question:"以下循环体执行次数是？\nint i,j=0;\nfor(i=0;i<5;i++){\n  for(j=0;j<3;j++);\n}",
+  options:["A. 15","B. 8","C. 5","D. 3"],
+  answer:"A", explanation:"外层5次×内层3次=15次。注意内层for后有分号，循环体为空。" },
+{ id:"p5-4", chapter:5, chapterName:"循环结构程序设计", type:"tf", difficulty:1,
+  question:"break语句只能用于switch语句和循环语句中。",
+  answer:"T", explanation:"break用于跳出switch或循环(for/while/do-while)。" },
+{ id:"p5-5", chapter:5, chapterName:"循环结构程序设计", type:"tf", difficulty:1,
+  question:"continue语句的作用是结束本次循环，进入下一次循环判断。",
+  answer:"T", explanation:"continue跳过循环体剩余语句，进入下一次条件判断。" },
+
+{ id:"p6-1", chapter:6, chapterName:"数组", type:"single", difficulty:1,
+  question:"C语言中数组元素的下标从几开始？",
+  options:["A. 1","B. 0","C. 任意整数","D. 由定义决定"],
+  answer:"B", explanation:"C语言数组下标从0开始。int a[10]合法下标0~9。" },
+{ id:"p6-2", chapter:6, chapterName:"数组", type:"single", difficulty:2,
+  question:"int a[5]={1,2}; 则a[3]的值是？",
+  options:["A. 1","B. 2","C. 0","D. 不确定"],
+  answer:"C", explanation:"部分初始化，未指定的元素自动初始化为0。" },
+{ id:"p6-3", chapter:6, chapterName:"数组", type:"single", difficulty:2,
+  question:"char str[]=\"Hello\"; 数组str的长度是？",
+  options:["A. 5","B. 6","C. 7","D. 不确定"],
+  answer:"B", explanation:"字符串\"Hello\"=5字符+1个'\\0'=6字节。" },
+{ id:"p6-4", chapter:6, chapterName:"数组", type:"tf", difficulty:1,
+  question:"C语言中数组名代表数组首元素的地址。",
+  answer:"T", explanation:"数组名在表达式中转换为指向首元素的指针。" },
+{ id:"p6-5", chapter:6, chapterName:"数组", type:"tf", difficulty:2,
+  question:"char s1[10]; s1=\"Hello\"; 是正确的赋值方式。",
+  answer:"F", explanation:"数组名是常量指针不能作为左值。应用strcpy(s1,\"Hello\")。" },
+
+{ id:"p7-1", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+  question:"C语言中函数的返回值类型由什么决定？",
+  options:["A. return表达式类型","B. 函数定义时指定的类型","C. 系统自动判断","D. 主调函数决定"],
+  answer:"B", explanation:"返回值类型由函数定义时指定的类型决定，不一致时自动转换。" },
+{ id:"p7-2", chapter:7, chapterName:"函数", type:"single", difficulty:2,
+  question:"关于C函数参数传递，正确的是？",
+  options:["A. 实参和形参各占独立存储单元","B. 形参变化影响实参","C. 实参和形参共用存储","D. 不能同名"],
+  answer:"A", explanation:"C语言值传递，实参形参各占独立存储，形参改变不影响实参。" },
+{ id:"p7-3", chapter:7, chapterName:"函数", type:"single", difficulty:2,
+  question:"swap(a,b)无法交换实参值，原因是？",
+  options:["A. 编译错误","B. 语法错误","C. 值传递不改变实参","D. 函数定义错误"],
+  answer:"C", explanation:"C语言值传递，形参交换不影响实参。需传递指针才能修改实参。" },
+{ id:"p7-4", chapter:7, chapterName:"函数", type:"single", difficulty:2,
+  question:"递归函数f(4)=4*f(3)=...的返回值是？\nint f(int n){if(n==1)return 1;return n*f(n-1);}",
+  options:["A. 24","B. 10","C. 4","D. 1"],
+  answer:"A", explanation:"f(4)=4×f(3)=4×3×f(2)=4×3×2×f(1)=24。" },
+{ id:"p7-5", chapter:7, chapterName:"函数", type:"tf", difficulty:1,
+  question:"static修饰的局部变量在函数调用结束后仍然保留其值。",
+  answer:"T", explanation:"static局部变量存储在静态区，调用结束后不销毁。" },
+{ id:"p7-6", chapter:7, chapterName:"函数", type:"tf", difficulty:1,
+  question:"C语言中函数可以嵌套定义。",
+  answer:"F", explanation:"C语言函数不能嵌套定义，但可以嵌套调用。" },
+
+{ id:"p8-1", chapter:8, chapterName:"指针", type:"single", difficulty:1,
+  question:"int a,*p=&a; 正确表示a值加1的语句是？",
+  options:["A. *p++;","B. (*p)++;","C. p++;","D. &a++;"],
+  answer:"B", explanation:"(*p)++先取*p（即a的值）再自增。*p++改变的是指针。" },
+{ id:"p8-2", chapter:8, chapterName:"指针", type:"single", difficulty:2,
+  question:"int a[]={1,3,5,7,9},*p=a; *(p+2)的值是？",
+  options:["A. 1","B. 3","C. 5","D. 7"],
+  answer:"C", explanation:"p指向a[0]，p+2指向a[2]，*(p+2)=5。" },
+{ id:"p8-3", chapter:8, chapterName:"指针", type:"single", difficulty:2,
+  question:"不能表示a[1]地址的是？（int a[10],*p=a;）",
+  options:["A. p+1","B. a+1","C. &a[1]","D. a++"],
+  answer:"D", explanation:"数组名a是常量指针，不能++/--。p+1、a+1、&a[1]都正确。" },
+{ id:"p8-4", chapter:8, chapterName:"指针", type:"tf", difficulty:1,
+  question:"int *p; 定义了一个指向int类型数据的指针变量p。",
+  answer:"T", explanation:"int *p定义p为指针变量，存储int类型变量的地址。" },
+{ id:"p8-5", chapter:8, chapterName:"指针", type:"tf", difficulty:2,
+  question:"可以将整数直接赋值给指针，如 int *p=1000;。",
+  answer:"F", explanation:"不能将整数直接赋给指针（除NULL外），会导致指向不确定地址。" },
+];
+
+// ---- 真题 (from UOOC, loaded dynamically) ----
+let realQuestions = [];
+</script>
+<script>
+// Auto-generated from UOOC real exam questions
+realQuestions = [
+  { id:"real-1", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "C++语言程序的后缀为_____。",
+    options: ["A. .c", "B. .cpp", "C. .obj", "D. .exe"],
+    answer: "B", explanation: "C语言是编译型高级语言，源文件后缀为.c（C++为.cpp），编译后生成.obj目标文件，链接后生成.exe可执行文件。" },
+  { id:"real-2", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "十进制数35转换成二进制数是_____。",
+    options: ["A. 100011", "B. 100010", "C. 100110", "D. 100101"],
+    answer: "A", explanation: "进制转换需要掌握：二进制转十进制按权展开求和，十进制转二进制除2取余倒排。八进制和十六进制可先转二进制再转十进制，或直接按权展开。" },
+  { id:"real-3", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "在以下不同进制的4个数中，最小的一个数是：",
+    options: ["A. （11000110）2", "B. （307）8", "C. （200）10", "D. （B6）16"],
+    answer: "D", explanation: "进制转换需要掌握：二进制转十进制按权展开求和，十进制转二进制除2取余倒排。八进制和十六进制可先转二进制再转十进制，或直接按权展开。" },
+  { id:"real-4", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "已知8位机器码是10110100，若其为补码，则所表示的十进制真值是：",
+    options: ["A. -76", "B. -74", "C. 76", "D. 74"],
+    answer: "A", explanation: "进制转换需要掌握：二进制转十进制按权展开求和，十进制转二进制除2取余倒排。八进制和十六进制可先转二进制再转十进制，或直接按权展开。" },
+  { id:"real-5", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "下列选项中合法的变量名为_____。",
+    options: ["A. #define", "B. float", "C. a12_3", "D. sqrt(x)"],
+    answer: "C", explanation: "C语言标识符（变量名）规则：只能由字母、数字和下划线组成，且不能以数字开头，不能使用关键字。" },
+  { id:"real-6", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "下列不正确的变量定义方法是_____。",
+    options: ["A. int a；b=a;", "B. float a,b=12.34;", "C. int a=1,b=a+1;", "D. int a=5;"],
+    answer: "A", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-7", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "下列实型常量指数形式中，正确的是______",
+    options: ["A. -1.23E0", "B. -1.23e5.5", "C. E-8", "D. 1.23E(-5)"],
+    answer: "A", explanation: "实型常量指数形式：E/e前必须有数字，E/e后必须是整数。合法的如1.23E5、-1.0e-3。字符常量用单引号如'a'，字符串用双引号如\"a\"。" },
+  { id:"real-8", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "下列选项中与其他3个不是表示同一个字符的是________",
+    options: ["A. 'a'", "B. \"a\"", "C. '\\141'", "D. '\\x61'"],
+    answer: "B", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-9", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "语句printf(\"a\\bre\\'hi\\'y\\\\\\bou\\n\"); 的输出结果是______",
+    options: ["A. a\\bre\\'hi\\'y\\\\\\bou", "B. a\\bre\\'hi\\'y\\bou", "C. re'hi'you", "D. abre'hi'y\\bou", "A. 程序出错，不能正确运行，因为a=a+1不成立", "B. a=3", "C. a=3,a=4,a=8", "D. a=3  a=3   a=3"],
+    answer: "C", explanation: "printf格式控制：%d整数，%f浮点，%c字符，%s字符串。%%输出百分号。转义字符：\\n换行，\\b退格，\\\\输出反斜杠，\\'输出单引号。" },
+  { id:"real-10", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "以下程序的输出结果是______",
+    options: ["A. a=6.1", "B. a=5.0", "C. a=6", "D. a=5", "A. x % =(k % =5)", "B. x % =(k - k % 5)", "C. x % =k - k % 5", "D. ( x % = k) - ( k % =5)"],
+    answer: "D", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-11", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "若变量已正确定义并赋值，则下面符合C语言语法的表达式是______",
+    options: ["A. a: =b+1", "B. a=b=c=1", "C. int 18.5%3", "D. a=a+7=c+b"],
+    answer: "B", explanation: "C语言是编译型高级语言，源文件后缀为.c（C++为.cpp），编译后生成.obj目标文件，链接后生成.exe可执行文件。" },
+  { id:"real-12", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "sizeof(double) 是________",
+    options: ["A. 一个双精度型表达式", "B. 一个整型表达式", "C. 一种函数调用", "D. 一个非法的表达式", "A. 两者可以互相转换", "B. 直到型循环的循环体可能一次都不执行", "C. 当型循环的循环体可能一次都不执行", "D. 直到型循环的循环体至少执行一次"],
+    answer: "B", explanation: "sizeof是运算符（不是函数），返回数据类型所占字节数，结果为整型。" },
+  { id:"real-13", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:1,
+    question: "C语言中用于结构化程序设计的3种基本结构是________。",
+    options: ["A. 顺序结构、选择结构、循环结构", "B. if、switch、break", "C. for、while、do-while", "D. if、for、continue 答案：A 以下关于当型循环和直到型循环的描述不正确的是_______。", "A. 两者可以互相转换", "B. 直到型循环的循环体可能一次都不执行", "C. 当型循环的循环体可能一次都不执行", "D. 直到型循环的循环体至少执行一次"],
+    answer: "B", explanation: "C语言是编译型高级语言，源文件后缀为.c（C++为.cpp），编译后生成.obj目标文件，链接后生成.exe可执行文件。" },
+  { id:"real-14", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "若有说明语句：int a; float b;,以下输入语句正确的是_____。",
+    options: ["A. scanf(\"%d#%.f\",&a,&b);", "B. scanf(\"%f%f\",&a,&b);", "C. scanf(\"%f,%d\",&a,&b);", "D. scanf(\"%d%f\",&a,&b);"],
+    answer: "D", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-15", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "已知 int a,b;用语句scanf(\"%d%d\",&a,&b);输入a,b的值时，不能作为输入数据分隔符的是______。",
+    options: ["A. ，", "B. 空格", "C. 回车", "D. Tab键"],
+    answer: "A", explanation: "scanf用空白字符（空格、回车、Tab）作为默认分隔符。若格式串中有普通字符（如逗号），输入时必须原样输入。%c会读入任何字符包括空格和回车。" },
+  { id:"real-16", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "执行下面程序时，欲将25和2.5分别赋给a和b，正确的输入方法是______。",
+    options: ["A. 25  2.5", "B. 25,2.5", "C. a=25,b=2.5", "D. a=25   b=2.5"],
+    answer: "C", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-17", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "已有如下定义和输入语句，若要求a1、a2、c1、c2的值分别为10、20、A和B，当从第一列开始输入数据时，正确的数据输入方式是______。(答案中#代表空格）",
+    options: ["A. 10A#20#B", "B. 10#A#20#B", "C. 10A20B", "D. 10A20#B"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-18", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "有以下程序",
+    options: ["A. 1、2、3、4", "B. 1、2、\\n、3", "C. 1、2、\\n、4", "D. 程序出错"],
+    answer: "B", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-19", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "阅读以下程序，当输入数据的形式为：12a345b789（回车），正确的输出结果为______。",
+    options: ["A. 2,345,1,a", "B. 12,345,a,b", "C. 2a,45b,1,3", "D. 2,789,1,a"],
+    answer: "A", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-20", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "有以下程序段：",
+    options: ["A. A C", "B. A E", "C. C 67", "D. 67 E"],
+    answer: "D", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-21", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "假设三位正整数x，以下_____是正确分解x的各位的语句。",
+    options: ["A. a=x/100,b=x/10%10,c=x%10;", "B. a=x/100,b=x%100/10,c=x-b*100-a*10;", "C. a=x/100;b=x/10/10;c=x%10;", "D. a=x%10,b=x%100/10,c=x-a-b*10;"],
+    answer: "A", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-22", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "以下程序段的输出结果是_______。",
+    options: ["A. 10,01", "B. 02,12", "C. 102,10", "D. 02,10"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-23", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "下列程序的输出结果是_______。",
+    options: ["A. 3", "B. 3.2", "C. 0", "D. 3.07"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-24", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "阅读以下程序",
+    options: ["A. 定义语句出错，case是关键字，不能用作用户自定义标识符", "B. 定义语句出错 ，printF不能用作用户自定义标识符", "C. 定义语句无错，scanf不能作为输入函数使用", "D. 定义语句无错，printf不能输出case的值"],
+    answer: "A", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-25", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:1,
+    question: "______用于控制程序的流程，实现程序的选择结构和循环结构。",
+    options: ["A. 选择语句", "B. 循环语句", "C. 控制语句", "D. 函数调用语句"],
+    answer: "C", explanation: "while先判断后执行（可能0次），do-while先执行后判断（至少1次），for(;;)是无限循环。break跳出整个循环，continue跳过本次循环剩余语句。" },
+  { id:"real-26", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "用{}将多条语句括起来组成______，程序中将其看成是单条语句。",
+    options: ["A. 表达式语句", "B. 复合语句", "C. 空语句", "D. 控制语句"],
+    answer: "B", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-27", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "设变量ch的值为小写字母d，将其转为大写字母D的表达式是______。",
+    options: ["A. ch – a + A", "B. ch + 32", "C. ch –´a ´+´A´", "D. 以上都不正确"],
+    answer: "C", explanation: "C语言表达式计算遵循运算符优先级和结合性。注意整数除法截断小数部分；复合赋值运算符如%=的右操作数是整个右侧表达式。" },
+  { id:"real-28", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "逻辑运算符两侧运算对象的数据类型_____。",
+    options: ["A. 只能是0或1", "B. 只能是0或非0正数", "C. 只能是整型或字符型数据", "D. 可以是任何类型的数据"],
+    answer: "D", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-29", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "已知x = 43, ch = ´A´, y = 0; 则表达式（x>=y&&ch <´B´&& !y）",
+    options: ["A. 0", "B. 语法错", "C. 1", "D. “假”"],
+    answer: "C", explanation: "C语言表达式计算遵循运算符优先级和结合性。注意整数除法截断小数部分；复合赋值运算符如%=的右操作数是整个右侧表达式。" },
+  { id:"real-30", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "对于条件表达式 (k) ? (i++) : (i--)来说，其中的表达式k等价于",
+    options: ["A. k==0", "B. k==1", "C. k!=0", "D. k!=1"],
+    answer: "C", explanation: "C语言表达式计算遵循运算符优先级和结合性。注意整数除法截断小数部分；复合赋值运算符如%=的右操作数是整个右侧表达式。" },
+  { id:"real-31", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "已知 int x=-5,y = 5;",
+    options: ["A. 1", "B. 5", "C. -1", "D. 0", "A. 1", "B. 2", "C. 3", "D. 6"],
+    answer: "B", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-32", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:1,
+    question: "多重if-else语句嵌套使用时，寻找与else配对的if方法是_____。",
+    options: ["A. 缩排位置相同的if", "B. 其上最近的if", "C. 下面最近的if", "D. 其上最近的未配的if"],
+    answer: "D", explanation: "if语句条件为任意表达式，0为假、非0为真。注意if(a=0)是赋值（永远为假），if(a==0)才是判断相等。else与最近的未配对if配对。" },
+  { id:"real-33", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "阅读以下程序，如果从键盘上输入5，则正确的输出结果是_____。",
+    options: ["A. 3", "B. 4", "C. 5", "D. 6"],
+    answer: "B", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-34", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:1,
+    question: "关于以下三条语句的描述中，正确的是_______。  1.if(a) a=1;else a=2;  2.if(a==0) a=2;else a=1;  3.if(a!=0) a=1;else a=2;",
+    options: ["A. 三条语句相互等效", "B. 三条语句中2与3等效", "C. 三条语句中1与2等效", "D. 三条语句各不等效"],
+    answer: "A", explanation: "if语句条件为任意表达式，0为假、非0为真。注意if(a=0)是赋值（永远为假），if(a==0)才是判断相等。else与最近的未配对if配对。" },
+  { id:"real-35", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:1,
+    question: "对if语句中表达式的类型，下列正确的描述是_____。",
+    options: ["A. 必须是关系表达式", "B. 必须是关系表达式或逻辑表达式", "C. 必须是关系表达式或算法表达式", "D. 可以是任意表达式", "A. switch (w) { case 1.0:  printf(\"*\\n\"); case 2.0:  printf(\"**\\n\"); }", "B. switch (a) { case 1  printf(\"*\\n\"); case 2  printf(\"**\\n\"); }", "C. switch (b) { case 1:  printf(\"*\\n\"); default:  printf(\"\\n\"); case a:  printf(\"**\\n\"); }", "D. switch (a+b) { case 1:  printf(\"*\\n\"); case 2:  printf(\"**\\n\"); default:  printf(\"\\n\"); }"],
+    answer: "D", explanation: "C语言表达式计算遵循运算符优先级和结合性。注意整数除法截断小数部分；复合赋值运算符如%=的右操作数是整个右侧表达式。" },
+  { id:"real-36", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:1,
+    question: "下列关于switch语句的描述中，正确的是_____。",
+    options: ["A. switch语句中default子句可以没有，也可以有一个", "B. switch语句中的每个语句序列中必须有break语句", "C. switch语句中的case子句后面的表达式可以是包含变量的整型表达式", "D. switch语句中default子句只能放在最后", "A. if(x>0) y=1;  else if(x<0)  y=-1;  else y=0;", "B. if(x)   if(x>0)   y=1;  else if(x<0)  y=-1;", "C. y=-1;   if(x)    if(x>0)   y=1;  else if(x==0)  y=0; else y=-1;", "D. y=0; if(x>=0)  if(x>0)  y=1;  else y=-1;", "A. year%400==0 || year%4==0 && year%100!=0", "B. !(year%400) || ( !(year%4) && year%100)", "C. !year%400 || !year%4 && year%100", "D. year%400==0 || (year%4==0 && year%100!=0)"],
+    answer: "C", explanation: "switch表达式必须是整型/字符型/枚举型。case后必须是常量。每个case通常用break结束，否则会'穿透'到下一个case。default可选。" },
+  { id:"real-37", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "请阅读以下程序，其运行结果是_____。",
+    options: ["A. YES", "B. NO", "C. YESNO", "D. 语句错误", "A. E==0", "B. E!=1", "C. E==1", "D. E!=0"],
+    answer: "A", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-38", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "设有以下程序段",
+    options: ["A. 运行程序段后输出0", "B. 运行程序段后输出1", "C. 程序段中的控制表达式是非法的", "D. 程序段执行无限次"],
+    answer: "B", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-39", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "有如下程序",
+    options: ["A. 876", "B. 987", "C. 8765", "D. 9876"],
+    answer: "A", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-40", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "下面程序段的运行结果是_____。",
+    options: ["A. 20,7", "B. 6,12", "C. 20,8", "D. 8,20"],
+    answer: "D", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-41", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:1,
+    question: "设有程序段：",
+    options: ["A. while循环执行10次", "B. 死循环", "C. 循环体语句一次也不执行", "D. 循环体语句执行一次"],
+    answer: "C", explanation: "本题考察循环结构（for/while/do-while），注意循环次数和break/continue的区别。" },
+  { id:"real-42", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:1,
+    question: "下面程序段中，循环体的执行次数是______。",
+    options: ["A. 2", "B. 3", "C. 4", "D. 5"],
+    answer: "B", explanation: "while先判断后执行（可能0次），do-while先执行后判断（至少1次），for(;;)是无限循环。break跳出整个循环，continue跳过本次循环剩余语句。" },
+  { id:"real-43", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "下面程序的功能是把316表示为两个加数的和，使两个加数分别能被13和11整除，请选择填空。",
+    options: ["A. k/11", "B. k%11", "C. k/11==0", "D. k%11==0"],
+    answer: "B", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-44", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:1,
+    question: "在C语言中，下列说明正确的是______。",
+    options: ["A. do-while构成的循环，当while中的表达式值为零时结束循环", "B. do-while构成的循环必须用break才能退出", "C. do-while允许从外部转到循环体内", "D. do-while的循环体不能是复合语句"],
+    answer: "A", explanation: "C语言是编译型高级语言，源文件后缀为.c（C++为.cpp），编译后生成.obj目标文件，链接后生成.exe可执行文件。" },
+  { id:"real-45", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "下面程序的运行结果是_____。",
+    options: ["A. 0", "B. -1", "C. 1", "D. 2"],
+    answer: "A", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-46", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:1,
+    question: "以下描述不正确的是_____。",
+    options: ["A. 使用while和do-while循环时，循环变量初始化的操作应在循环体语句之前完成", "B. while循环是先判断表达式，后执行循环语句", "C. do-while 和for循环均是先执行循环语句，后判断表达式", "D. for、while 和do-while循环中的循环体均可以由空语句构成", "A. for(y=0,x=1; x>++y; x=i++)  i=x;", "B. for(;;x++=i);", "C. while(1){x++;}", "D. for(i=10; ; i--)  sum+=i;"],
+    answer: "A", explanation: "本题考察循环结构（for/while/do-while），注意循环次数和break/continue的区别。" },
+  { id:"real-47", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "执行语句：for(i=1; i++<4；）;后变量i的值是______。",
+    options: ["A. 3", "B. 4", "C. 5", "D. 不定"],
+    answer: "C", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-48", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "以下程序运行后的输出结果是______。",
+    options: ["A. s=5", "B. s=1", "C. s=3", "D. s=7"],
+    answer: "D", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-49", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "对for(表达式1；；表达式3)可理解为_____。",
+    options: ["A. for(表达式1；0；表达式3)", "B. for(表达式1；1；表达式3)", "C. for(表达式1；表达式1；表达式3)", "D. for(表达式1；表达式3；表达式3)"],
+    answer: "B", explanation: "C语言表达式计算遵循运算符优先级和结合性。注意整数除法截断小数部分；复合赋值运算符如%=的右操作数是整个右侧表达式。" },
+  { id:"real-50", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:1,
+    question: "若i为整型变量，则以下程序的输出结果是______。",
+    options: ["A. 2 1 0", "B. 2 1", "C. 1 0", "D. 死循环"],
+    answer: "C", explanation: "本题考察循环结构（for/while/do-while），注意循环次数和break/continue的区别。" },
+  { id:"real-51", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "以下程序段的输出结果是_____。",
+    options: ["A. 14        9", "B. 14", "C. 14       23", "D. 14        9            0"],
+    answer: "A", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-52", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "运行以下程序后，如果从键盘上输入：65 14<回车>，则输出结果为______。",
+    options: ["A. m=0", "B. m=1", "C. m=2", "D. m=3"],
+    answer: "B", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-53", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "若i,j已定义为int型，则以下程序段中内循环的总次数是______。",
+    options: ["A. 30", "B. 36", "C. 27", "D. 18"],
+    answer: "D", explanation: "while先判断后执行（可能0次），do-while先执行后判断（至少1次），for(;;)是无限循环。break跳出整个循环，continue跳过本次循环剩余语句。" },
+  { id:"real-54", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "下列程序的输出结果是_____。",
+    options: ["A. 4", "B. 2", "C. 1", "D. 0"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-55", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "以下程序段的运行结果是________。",
+    options: ["A. 10   11   12     13    14    15", "B. 10   12    14", "C. 11   13     15", "D. 11   13"],
+    answer: "D", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-56", chapter:5, chapterName:"循环结构程序设计", type:"single", difficulty:1,
+    question: "以下描述正确的是_____。",
+    options: ["A. continue语句的作用是结束整个循环的执行", "B. 只能在循环体内和switch语句体内使用break语句", "C. 在循环体内使用break和continue语句的作用相同", "D. 从多层循环嵌套中退出时，可以使用continue语句"],
+    answer: "B", explanation: "本题考察循环结构（for/while/do-while），注意循环次数和break/continue的区别。" },
+  { id:"real-57", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "以下程序的输出结果是______。",
+    options: ["A. ***#$", "B. #*#*#*$", "C. *#*#*#$", "D. **#*$"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-58", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "下面程序的输出结果是_____。",
+    options: ["A. 741", "B. 852", "C. 963", "D. 875421"],
+    answer: "B", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-59", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "_____不是程序控制语句，是C语言的标准库函数，但可以用于控制程序的流程。",
+    options: ["A. break", "B. continue", "C. goto", "D. exit"],
+    answer: "D", explanation: "C语言是编译型高级语言，源文件后缀为.c（C++为.cpp），编译后生成.obj目标文件，链接后生成.exe可执行文件。" },
+  { id:"real-60", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "exit()函数的作用是________。",
+    options: ["A. 结束本轮循环", "B. 终止操作系统", "C. 结束循环", "D. 终止程序的执行，强制返回到操作系统"],
+    answer: "D", explanation: "C语言采用值传递，形参改变不影响实参。数组名作为参数时传递的是首地址。函数定义在调用之后需先声明。递归函数必须有终止条件。" },
+  { id:"real-61", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "假设整型n已输入值。以下不能正确计算1*2*3*...*n的程序段是_______。",
+    options: ["A. 1", "B. 2", "C. 3", "D. 4"],
+    answer: "C", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-62", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "下列程序的输出结果是______。",
+    options: ["A. 100", "B. 441", "C. 144", "D. 64"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-63", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "假设输入48 18，下列程序的运行结果是_____。",
+    options: ["A. 12", "B. 6", "C. 3", "D. 2", "A. 10", "B. 20", "C. 40", "D. 不确定"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-64", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "以下错误的数组定义是",
+    options: ["A. double d[1+2+3];", "B. #define N  10   int a[N+2];", "C. float  f[10+'A']", "D. int n=10; int a[n+2];"],
+    answer: "D", explanation: "数组下标从0开始。定义时可用初始化列表，部分初始化则剩余元素自动为0。字符数组存储字符串需留一个位置给'\\0'。数组名是常量指针。" },
+  { id:"real-65", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "以下对数组元素正确引用的是：",
+    options: ["A. float f[10]; f[10]=3.14;", "B. char s[20];s[5-6]='A';", "C. double d[5];d[5-5]=8;", "D. a[1]=2; int a[8];", "A. float f={1.1, 2.2, 3.3, 4.4, 5.5};", "B. int a[5]={-1,0,6,1,2,3};", "C. char ch[ ]={'a', 'b', 'c', 'd', 'e'};", "D. double d[5]; d[5]={1,2,3,4,5};", "A. 654321", "B. 6543", "C. 65", "D. 64"],
+    answer: "D", explanation: "数组下标从0开始。定义时可用初始化列表，部分初始化则剩余元素自动为0。字符数组存储字符串需留一个位置给'\\0'。数组名是常量指针。" },
+  { id:"real-66", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "以下程序的输出结果是：",
+    options: ["A. 3 4 1 2 -6", "B. 4 3 2 1 -6", "C. -6 1 2 3 4", "D. 4321-6"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-67", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "下面程序的输出结果是：",
+    options: ["A. 4  0  2  3  1", "B. 0  1  2  3  4", "C. 4  3  2  1  0", "D. 1  3  2  0  4"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-68", chapter:6, chapterName:"数组", type:"single", difficulty:1,
+    question: "以下不能对二维数组进行正确初始化的语句是：",
+    options: ["A. double d[][2]={1,2,3,4,5,6,7};", "B. double d[][2]={{1},{2,3},{4,5,6}};", "C. double d[3][3]={{1,2,3},{4,5},{6}};", "D. double d[][3]={{1,2},{3,4},{5,6}};"],
+    answer: "B", explanation: "数组下标从0开始。定义时可用初始化列表，部分初始化则剩余元素自动为0。字符数组存储字符串需留一个位置给'\\0'。数组名是常量指针。" },
+  { id:"real-69", chapter:6, chapterName:"数组", type:"single", difficulty:1,
+    question: "以下能对二维数组进行正确初始化的语句是",
+    options: ["A. int a[1][3]={{1,0,1},{},{1,2,3}};", "B. int a[2][4]={{1},{2,3},{4,5,6}};", "C. int a[][3]={{1,2},{3,4}};", "D. int a[3][]={{1},{2,3},{4,5,6}};", "A. 3  6  9", "B. 3  5  7", "C. 1  5  9", "D. 1  4  7"],
+    answer: "B", explanation: "数组下标从0开始。定义时可用初始化列表，部分初始化则剩余元素自动为0。字符数组存储字符串需留一个位置给'\\0'。数组名是常量指针。" },
+  { id:"real-70", chapter:4, chapterName:"选择结构程序设计", type:"single", difficulty:1,
+    question: "判断字符串s1是否大于字符串s2，应当使用的语句是：",
+    options: ["A. if(s1>s2)", "B. if(strcmp(s1,s2))", "C. if(strcmp(s2,s1)>0)", "D. if(strcmp(s1,s2)>0)"],
+    answer: "D", explanation: "字符串以'\\0'结尾。strlen计算到第一个'\\0'的字符数（不含'\\0'）。strcpy复制，strcat拼接，strcmp比较。注意sizeof包含'\\0'，strlen不包含。" },
+  { id:"real-71", chapter:3, chapterName:"基本输入输出和顺序程序设计", type:"single", difficulty:1,
+    question: "当执行程序时，如果输入abc，则下面程序的输出结果是：",
+    options: ["A. abc123456789", "B. 12345abc6789", "C. abc6789", "D. 6789"],
+    answer: "C", explanation: "本题考察C语言输入输出函数（scanf/printf）的使用和格式控制。" },
+  { id:"real-72", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "以下叙述中不正确的是：",
+    options: ["A. 在不同的函数中可以使用相同名字的变量。", "B. 函数中的形式参数是局部变量。", "C. 在一个函数内定义的变量只在本函数范围内有效。", "D. 在一个函数内的复合语句中定义的变量在本函数范围内有效。"],
+    answer: "D", explanation: "本题考察函数的定义、调用和参数传递机制。" },
+  { id:"real-73", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "以下说法不正确的是：",
+    options: ["A. 实参可以是常量，变量或表达式。", "B. 形参可以是常量，变量或表达式", "C. 实参可以为任何类型。", "D. 形参应与其对应的实参类型一致。"],
+    answer: "B", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-74", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "若使用一维数组名作函数参数，则以下正确的说法是：",
+    options: ["A. 必须在调用函数中说明此数组的大小。", "B. 实参数组类型与形参数组类型可以不匹配。", "C. 在被调用函数中，不需要考虑形参数组的大小。", "D. 实参数组名与形参数组名必须一致。"],
+    answer: "A", explanation: "数组下标从0开始。定义时可用初始化列表，部分初始化则剩余元素自动为0。字符数组存储字符串需留一个位置给'\\0'。数组名是常量指针。" },
+  { id:"real-75", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "凡是函数中未指定存储类别的局部变量，其隐含的存储类别为：",
+    options: ["A. auto", "B. static", "C. extern", "D. register"],
+    answer: "A", explanation: "C语言采用值传递，形参改变不影响实参。数组名作为参数时传递的是首地址。函数定义在调用之后需先声明。递归函数必须有终止条件。" },
+  { id:"real-76", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "以下正确的说法是：",
+    options: ["A. 用户若需调用标准库函数，调用前必须重新定义。", "B. 用户可以重新定义标准库函数，若如此，该函数将失去原有含义。", "C. 系统根本不允许用户重新定义标准库函数。", "D. 用户若需要调用标准库函数，调用前不必使用预编译命令将该函数所在文件包含到用户源文件中，系统自动去调用。"],
+    answer: "B", explanation: "本题考察函数的定义、调用和参数传递机制。" },
+  { id:"real-77", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "已有如下数组定义和 f 函数调用语句，则在 f 函数的说明中，对形参数组array 的正确定义方式为：",
+    options: ["A. f(int array[][6])", "B. f(int array[3][])", "C. f(int array[ ][4])", "D. f(int array[2][5])"],
+    answer: "C", explanation: "数组下标从0开始。定义时可用初始化列表，部分初始化则剩余元素自动为0。字符数组存储字符串需留一个位置给'\\0'。数组名是常量指针。" },
+  { id:"real-78", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "在C语言中，函数的隐含存储类别是：",
+    options: ["A. auto", "B. static", "C. extern", "D. 无存储类别"],
+    answer: "C", explanation: "C语言是编译型高级语言，源文件后缀为.c（C++为.cpp），编译后生成.obj目标文件，链接后生成.exe可执行文件。" },
+  { id:"real-79", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "以下正确的函数声明形式是：",
+    options: ["A. double fun(int x,int y)", "B. double fun(int x; int y)", "C. double fun(int x,int y);", "D. double fun(int x,y);"],
+    answer: "C", explanation: "C语言采用值传递，形参改变不影响实参。数组名作为参数时传递的是首地址。函数定义在调用之后需先声明。递归函数必须有终止条件。" },
+  { id:"real-80", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "C语言规定，函数返回值的类型是由______",
+    options: ["A. return 语句中的表达式类型所决定", "B. 调用该函数时的主调函数类型所决定", "C. 调用该函数时系统临时决定", "D. 在定义该函数时所指定的函数类型所决定"],
+    answer: "D", explanation: "C语言是编译型高级语言，源文件后缀为.c（C++为.cpp），编译后生成.obj目标文件，链接后生成.exe可执行文件。" },
+  { id:"real-81", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "函数调用不可以（ ）",
+    options: ["A. 出现在执行语句中", "B. 出现在一个表达式中", "C. 作为一个函数的实参", "D. 作为一个函数的形参"],
+    answer: "D", explanation: "C语言采用值传递，形参改变不影响实参。数组名作为参数时传递的是首地址。函数定义在调用之后需先声明。递归函数必须有终止条件。" },
+  { id:"real-82", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "若用数组名作为函数的实参，传递给形参的是：",
+    options: ["A. 数组的首地址", "B. 数组第一个元素的值", "C. 数组中全部元素的值", "D. 数组元素的个数"],
+    answer: "A", explanation: "数组下标从0开始。定义时可用初始化列表，部分初始化则剩余元素自动为0。字符数组存储字符串需留一个位置给'\\0'。数组名是常量指针。" },
+  { id:"real-83", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "以下只有在使用时才为该类型变量分配内存的存储类说明是：",
+    options: ["A. auto和static", "B. auto和register", "C. register和static", "D. extren和register"],
+    answer: "B", explanation: "内存以字节(Byte)为基本单位，1Byte=8bit。内存用于存放程序和数据。" },
+  { id:"real-84", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "C语言规定：简单变量作为实参时，它和对应形参之间的数据传递方式是______",
+    options: ["A. 地址传递", "B. 单向值传递", "C. 由实参传给形参，再由形参传回给实参", "D. 由用户指定的传递方式"],
+    answer: "B", explanation: "C语言是编译型高级语言，源文件后缀为.c（C++为.cpp），编译后生成.obj目标文件，链接后生成.exe可执行文件。" },
+  { id:"real-85", chapter:8, chapterName:"指针", type:"single", difficulty:1,
+    question: "若有定义int a[10]，*p；则不能使p指向数组元素a[5]的赋值语句是_____。",
+    options: ["A. p = a+5;", "B. p = &a[5];", "C. p = *(a+5)", "D. p = a; p+=5;"],
+    answer: "C", explanation: "数组下标从0开始。定义时可用初始化列表，部分初始化则剩余元素自动为0。字符数组存储字符串需留一个位置给'\\0'。数组名是常量指针。" },
+  { id:"real-86", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "若有定义：int a,*p = &a;，假设变量a的指针是1000，sizeof(int)的值是4，则p+5的计算结果是_____。",
+    options: ["A. 1000", "B. 1005", "C. 1020", "D. p+5是不正确的表达式"],
+    answer: "C", explanation: "sizeof是运算符（不是函数），返回数据类型所占字节数，结果为整型。" },
+  { id:"real-87", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "若有语句：char s1[]=\"string1\",s2[8],*s3,*s4=\"string2\"; 则对库函数strcpy的错误调用是_____。",
+    options: ["A. strcpy(s1,\"string2\");", "B. s4 = s2; strcpy(s4,\"string1\");", "C. strcpy(s3,\"string1\");", "D. strcpy(s2,s1);"],
+    answer: "C", explanation: "C语言采用值传递，形参改变不影响实参。数组名作为参数时传递的是首地址。函数定义在调用之后需先声明。递归函数必须有终止条件。" },
+  { id:"real-88", chapter:1, chapterName:"C语言基础与计算机基础", type:"single", difficulty:1,
+    question: "下面程序段的运行 结果是_____。",
+    options: ["A. LANGUAGE", "B. language", "C. LANG", "D. langUAGE"],
+    answer: "C", explanation: "本题考察计算机基础知识和C语言概述。" },
+  { id:"real-89", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "已有定义 int k=2; int *ptr1,*ptr2; 且ptr1和ptr2均已指向变量k，下面不能正确执行的赋值语句是_____。",
+    options: ["A. k = *ptr1+*ptr2;", "B. ptr2 = k ;", "C. ptr1 = ptr2;", "D. k = *ptr1 *(*ptr2);"],
+    answer: "B", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-90", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "若有说明：int *p1,*p2,m = 5,n; 以下均是正确赋值语句的选项是______。",
+    options: ["A. p1 = &m; p2 = &p1;", "B. p2 = &n; *p1 = *p2;", "C. p1 = &m; p2 = p1;", "D. p1 = &m; *p2 = *p1;"],
+    answer: "C", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-91", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "若已定义char s[10]；则在下面表达式中不表示s[1]的地址的是_____。",
+    options: ["A. s+1", "B. s++", "C. &s[1]", "D. &s[0]+1"],
+    answer: "B", explanation: "C语言表达式计算遵循运算符优先级和结合性。注意整数除法截断小数部分；复合赋值运算符如%=的右操作数是整个右侧表达式。" },
+  { id:"real-92", chapter:8, chapterName:"指针", type:"single", difficulty:1,
+    question: "若有语句int *point,a=4; 和 point = &a；下面均代表地址的一组选项是_____。",
+    options: ["A. a,point,*&a", "B. &*a,&a,*point", "C. *&point,*point,&a", "D. &a,point,&*point"],
+    answer: "D", explanation: "本题考察指针的概念和指针运算。" },
+  { id:"real-93", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "若有定义:",
+    options: ["A. 1、2", "B. 2、3", "C. 3、4", "D. 1、3"],
+    answer: "D", explanation: "本题考察函数的定义、调用和参数传递机制。" },
+  { id:"real-94", chapter:8, chapterName:"指针", type:"single", difficulty:1,
+    question: "_____变量的值是地址。",
+    options: ["A. 整型", "B. 字符", "C. 浮点型", "D. 指针"],
+    answer: "D", explanation: "本题考察指针的概念和指针运算。" },
+  { id:"real-95", chapter:2, chapterName:"基本数据类型、运算符与表达式", type:"single", difficulty:1,
+    question: "下面判断正确的是_____。",
+    options: ["A. char *a=\"china\"; 等价于char *a; *a=\"china\";", "B. char str[10] = {\"china\"}; 等价于 char str[10]; str[]={\"china\"};", "C. char *s=\"china\";等价于char *s; s= \"china\";", "D. char c[4] = \"abc\", d[4] = \"abc\"; 等价于char c[4]=d[4]=\"abc\";"],
+    answer: "C", explanation: "本题考察C语言数据类型、运算符和表达式相关知识，需要注意运算符优先级和类型转换规则。" },
+  { id:"real-96", chapter:7, chapterName:"函数", type:"single", difficulty:1,
+    question: "已有变量定义和函数调用语句：int a=25; print_value（&a)；下面函数的正确输出结果是______。",
+    options: ["A. 23", "B. 24", "C. 25", "D. 26"],
+    answer: "D", explanation: "C语言采用值传递，形参改变不影响实参。数组名作为参数时传递的是首地址。函数定义在调用之后需先声明。递归函数必须有终止条件。" },
+  { id:"real-97", chapter:8, chapterName:"指针", type:"single", difficulty:1,
+    question: "若p，q是同类型的指针变量，则p、q之间可以进行的算术运算是_____。",
+    options: ["A. +", "B. -", "C. *", "D. /"],
+    answer: "B", explanation: "指针存储地址。int *p定义指针变量，*p取值，&a取地址。指针算术运算按元素大小自动缩放。数组名在表达式中退化为首元素地址。" },
+];
+
+</script>
+<script>
+// Map chapter names for real questions to match practice format
+realQuestions.forEach(q => {
+  if (q.chapter === 1) q.chapterName = "C语言基础与计算机基础";
+  else if (q.chapter === 2) q.chapterName = "基本数据类型、运算符与表达式";
+  else if (q.chapter === 3) q.chapterName = "基本输入输出和顺序程序设计";
+  else if (q.chapter === 4) q.chapterName = "选择结构程序设计";
+  else if (q.chapter === 5) q.chapterName = "循环结构程序设计";
+  else if (q.chapter === 6) q.chapterName = "数组";
+  else if (q.chapter === 7) q.chapterName = "函数";
+  else if (q.chapter === 8) q.chapterName = "指针";
+});
+
+// ==================== APP STATE ====================
+let currentModule = 'real'; // 'real' | 'practice'
+let currentSubview = 'home';
+let currentChapter = 'all';
+let practicePage = 1;
+const PAGE_SIZE = 10;
+let redoMode = false;
+let redoAnswers = {};
+let redoSubmitted = {};
+
+const STORAGE_KEYS = {
+  real: { wrong: 'cprog_real_wrong', progress: 'cprog_real_progress', stats: 'cprog_real_stats' },
+  practice: { wrong: 'cprog_practice_wrong', progress: 'cprog_practice_progress', stats: 'cprog_practice_stats' },
+};
+
+function getQuestions() {
+  return currentModule === 'real' ? realQuestions : practiceQuestions;
+}
+
+function getModuleLabel() {
+  return currentModule === 'real' ? '真题' : '模拟题';
+}
+
+function getData() {
+  const keys = STORAGE_KEYS[currentModule];
+  let wrong = {}, progress = {}, stats = { totalAnswered: 0, totalCorrect: 0 };
+  try {
+    const w = localStorage.getItem(keys.wrong);
+    if (w) wrong = JSON.parse(w);
+    const p = localStorage.getItem(keys.progress);
+    if (p) progress = JSON.parse(p);
+    const s = localStorage.getItem(keys.stats);
+    if (s) stats = JSON.parse(s);
+  } catch(e) {}
+  return { wrongBook: wrong, progress, stats };
+}
+
+function saveData(data) {
+  const keys = STORAGE_KEYS[currentModule];
+  localStorage.setItem(keys.wrong, JSON.stringify(data.wrongBook));
+  localStorage.setItem(keys.progress, JSON.stringify(data.progress));
+  localStorage.setItem(keys.stats, JSON.stringify(data.stats));
+}
+
+function getChapters() {
+  const qs = getQuestions();
+  const chMap = {};
+  qs.forEach(q => {
+    if (!chMap[q.chapter]) chMap[q.chapter] = { num: q.chapter, title: q.chapterName, count: 0 };
+    chMap[q.chapter].count++;
+  });
+  return Object.values(chMap).sort((a,b) => a.num - b.num);
+}
+
+function getFilteredQuestions() {
+  let qs = getQuestions();
+  if (currentChapter !== 'all') qs = qs.filter(q => q.chapter === parseInt(currentChapter));
+  return qs;
+}
+
+function getWrongQuestions() {
+  const data = getData();
+  const qs = getQuestions();
+  return Object.keys(data.wrongBook).map(id => {
+    const q = qs.find(q => q.id === id);
+    return q ? { ...q, wrongCount: data.wrongBook[id].wrongCount, lastWrong: data.wrongBook[id].history.slice(-1)[0] } : null;
+  }).filter(Boolean).sort((a,b) => b.wrongCount - a.wrongCount);
+}
+
+// ==================== HELPERS ====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function formatAnswer(q) {
+  if (q.type === 'tf') return q.answer === 'T' ? '正确' : '错误';
+  return q.answer;
+}
+
+function getChapterName(num) {
+  const qs = getQuestions();
+  const q = qs.find(q => q.chapter === parseInt(num));
+  return q ? q.chapterName : '';
+}
+
+// ==================== SWITCH MODULE ====================
+function switchModule(module) {
+  currentModule = module;
+  currentChapter = 'all';
+  practicePage = 1;
+  redoMode = false;
+  redoAnswers = {};
+  redoSubmitted = {};
+
+  document.querySelectorAll('.module-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.module-tab[data-module="${module}"]`).classList.add('active');
+
+  // Update home description
+  const isReal = module === 'real';
+  document.getElementById('homeTitle').textContent = isReal ? '📋 真题模块' : '📝 模拟题模块';
+  document.getElementById('homeDesc').innerHTML = isReal
+    ? '收录 UOOC 平台<strong>程序设计基础（C语言）</strong>真实考试/测验题目（共'+realQuestions.length+'题）。点击章节开始练习，做错的题自动进入<strong>真题错题库</strong>，再次做错累计次数。'
+    : '收录根据课程大纲编制的<strong>模拟练习题</strong>（共'+practiceQuestions.length+'题），覆盖全部8个章节。做错的题进入<strong>模拟题错题库</strong>，与真题错题库相互独立。';
+
+  switchSubview('home');
+}
+
+function switchSubview(subview) {
+  currentSubview = subview;
+  redoMode = false;
+  redoAnswers = {};
+  redoSubmitted = {};
+
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+
+  const targetView = subview === 'wrong' && redoMode ? 'redo' : subview;
+  document.getElementById('view-' + targetView).classList.add('active');
+  document.querySelector(`.sub-tab[data-subview="${subview}"]`).classList.add('active');
+
+  if (subview === 'home') renderHome();
+  if (subview === 'practice') renderPractice();
+  if (subview === 'wrong') renderWrong();
+  if (subview === 'stats') renderStats();
+
+  updateChapterFilter();
+}
+
+// ==================== RENDER ====================
+function renderHome() {
+  const chs = getChapters();
+  const data = getData();
+  const grid = document.getElementById('chapterGrid');
+  grid.innerHTML = chs.map(ch => {
+    const qs = getQuestions().filter(q => q.chapter === ch.num);
+    let answered = 0, correct = 0;
+    qs.forEach(q => { if (data.progress[q.id]?.answered) { answered++; if (data.progress[q.id].correct) correct++; } });
+    return `<div class="chapter-card" onclick="startChapter(${ch.num})">
+      <div class="ch-num">第${ch.num}章</div><div class="ch-title">${ch.title}</div>
+      <div class="ch-meta">📝 ${qs.length}题 | ✅ ${correct}/${answered}</div></div>`;
+  }).join('');
+}
+
+function renderPractice() {
+  const qs = getFilteredQuestions();
+  document.getElementById('practiceCount').textContent = `共 ${qs.length} 题`;
+  const totalPages = Math.ceil(qs.length / PAGE_SIZE);
+  if (practicePage > totalPages) practicePage = Math.max(1, totalPages);
+  const start = (practicePage - 1) * PAGE_SIZE;
+  const pageQs = qs.slice(start, start + PAGE_SIZE);
+  const list = document.getElementById('practiceList');
+  if (pageQs.length === 0) {
+    list.innerHTML = '<div class="empty"><div class="icon">📭</div><div class="text">暂无题目</div></div>';
+  } else {
+    list.innerHTML = pageQs.map(q => renderQuestionCard(q)).join('');
+  }
+  const pag = document.getElementById('practicePagination');
+  if (totalPages > 1) {
+    let btns = '';
+    if (practicePage > 1) btns += `<button class="btn btn-outline btn-sm" onclick="goPage(${practicePage-1})">◀ 上一页</button>`;
+    btns += `<span style="margin:0 12px;font-size:14px;color:#666">${practicePage}/${totalPages}</span>`;
+    if (practicePage < totalPages) btns += `<button class="btn btn-outline btn-sm" onclick="goPage(${practicePage+1})">下一页 ▶</button>`;
+    pag.innerHTML = btns;
+  } else { pag.innerHTML = ''; }
+}
+
+function renderQuestionCard(q) {
+  const data = getData();
+  const prog = data.progress[q.id];
+  const answered = prog?.answered;
+  const isCorrect = prog?.correct;
+  const typeLabel = q.type === 'single' ? '单选题' : q.type === 'multi' ? '多选题' : q.type === 'tf' ? '判断题' : '填空题';
+  const typeClass = q.type === 'fill' ? 'fill' : 'single';
+  const isReal = currentModule === 'real';
+
+  let statusBadge = '';
+  if (answered) statusBadge = isCorrect ? '<span style="color:#4caf50;font-size:11px">✅ 已答对</span>' : '<span style="color:#e53935;font-size:11px">❌ 已答错</span>';
+
+  let answerArea = '';
+  if (q.type === 'single' || q.type === 'multi') {
+    answerArea = `<ul class="q-options">${q.options.map((opt,i) => {
+      const letter = String.fromCharCode(65+i);
+      return `<li class="q-option" data-qid="${q.id}" data-letter="${letter}" onclick="selectOption(this,'${q.id}','${letter}','${q.type}')"><span class="letter">${letter}</span>${opt.replace(/^[A-E]\.\s*/,'')}</li>`;
+    }).join('')}</ul>`;
+    if (q.type === 'multi') answerArea += `<button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="submitMultiAnswer('${q.id}')">✅ 提交多选题答案</button>`;
+  } else if (q.type === 'tf') {
+    answerArea = `<ul class="q-options">
+      <li class="q-option" data-qid="${q.id}" data-letter="T" onclick="selectOption(this,'${q.id}','T','tf')"><span class="letter">✓</span>正确</li>
+      <li class="q-option" data-qid="${q.id}" data-letter="F" onclick="selectOption(this,'${q.id}','F','tf')"><span class="letter">✗</span>错误</li></ul>`;
+  } else if (q.type === 'fill') {
+    answerArea = `<input type="text" id="fill_${q.id}" placeholder="请输入答案" style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;font-size:15px;margin-top:8px">
+      <button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="submitFill('${q.id}')">提交答案</button>`;
+  }
+
+  const resultBox = answered ? `<div class="result-box show ${isCorrect?'correct':'wrong'}">${isCorrect?'✅ 回答正确！':'❌ 回答错误！'}<div class="explanation"><strong>正确答案：</strong>${formatAnswer(q)}<br><strong>解析：</strong>${q.explanation||'暂无解析'}</div></div>` : `<div class="result-box" id="result_${q.id}"></div>`;
+
+  return `<div class="question-card" id="card_${q.id}">
+    <div class="q-header">
+      <span class="q-type ${typeClass}">${typeLabel}</span>
+      ${statusBadge}
+      <span class="source-tag ${isReal?'real':'practice'}">${isReal?'真题':'模拟'}</span>
+      <span class="q-num" style="font-size:13px;color:#999">${q.id}</span>
+    </div>
+    <div class="q-text">${q.question.replace(/\n/g,'<br>')}</div>
+    ${answerArea}${resultBox}</div>`;
+}
+
+// ==================== ANSWER HANDLING ====================
+function selectOption(el, qid, letter, type) {
+  const q = getQuestions().find(q => q.id === qid);
+  if (!q) return;
+  const data = getData();
+  if (data.progress[qid]?.answered && !redoMode) return;
+  if (type === 'single' || type === 'tf') {
+    el.parentElement.querySelectorAll('.q-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    submitAnswer(qid, letter);
+  } else if (type === 'multi') {
+    el.classList.toggle('selected');
+  }
+}
+
+function submitMultiAnswer(qid) {
+  const selected = [];
+  document.querySelectorAll(`.q-option[data-qid="${qid}"].selected`).forEach(el => selected.push(el.dataset.letter));
+  if (selected.length === 0) { showToast('请至少选择一个选项'); return; }
+  submitAnswer(qid, selected.sort().join(''));
+}
+
+function submitFill(qid) {
+  const input = document.getElementById('fill_' + qid);
+  if (!input || !input.value.trim()) { showToast('请输入答案'); return; }
+  submitAnswer(qid, input.value.trim());
+}
+
+function submitAnswer(qid, userAnswer) {
+  const q = getQuestions().find(q => q.id === qid);
+  if (!q) return;
+  let isCorrect;
+  if (q.type === 'multi') isCorrect = (userAnswer === q.answer);
+  else if (q.type === 'fill') isCorrect = (userAnswer.replace(/\s/g,'').toUpperCase() === q.answer.replace(/\s/g,'').toUpperCase());
+  else isCorrect = (userAnswer === q.answer);
+
+  if (redoMode) {
+    redoAnswers[qid] = userAnswer;
+    redoSubmitted[qid] = { isCorrect, userAnswer };
+    updateRedoCardUI(qid, isCorrect);
+  } else {
+    const data = getData();
+    data.progress[qid] = { answered: true, correct: isCorrect, lastDate: new Date().toISOString() };
+    data.stats.totalAnswered++;
+    if (isCorrect) data.stats.totalCorrect++;
+    if (!isCorrect) {
+      if (!data.wrongBook[qid]) data.wrongBook[qid] = { wrongCount: 1, history: [] };
+      else data.wrongBook[qid].wrongCount++;
+      data.wrongBook[qid].history.push({ date: new Date().toISOString(), userAnswer });
+    }
+    saveData(data);
+    updateWrongBadge();
+    const resultBox = document.getElementById('result_' + qid);
+    if (resultBox) {
+      resultBox.className = 'result-box show ' + (isCorrect ? 'correct' : 'wrong');
+      resultBox.innerHTML = `${isCorrect?'✅ 回答正确！':'❌ 回答错误！'+(data.wrongBook[qid]?' (累计错'+data.wrongBook[qid].wrongCount+'次)':'')}<div class="explanation"><strong>正确答案：</strong>${formatAnswer(q)}<br><strong>解析：</strong>${q.explanation||'暂无解析'}</div>`;
+    }
+    colorOptions(qid, q, userAnswer);
+    showToast(isCorrect ? '✅ 回答正确！' : '❌ 已加入错题库');
+    setTimeout(() => { renderStats(); renderHome(); }, 500);
+  }
+}
+
+function colorOptions(qid, q, userAnswer) {
+  document.querySelectorAll(`.q-option[data-qid="${qid}"]`).forEach(opt => {
+    opt.style.pointerEvents = 'none';
+    const l = opt.dataset.letter;
+    if (q.type === 'multi') {
+      if (q.answer.includes(l)) opt.classList.add('correct');
+      if (userAnswer.includes(l) && !q.answer.includes(l)) opt.classList.add('wrong');
+    } else {
+      if (l === q.answer) opt.classList.add('correct');
+      if (l === userAnswer && l !== q.answer) opt.classList.add('wrong');
+    }
+  });
+}
+
+// ==================== REDO ====================
+function startRedo() {
+  redoMode = true; redoAnswers = {}; redoSubmitted = {};
+  const wrongQs = getWrongQuestions();
+  if (wrongQs.length === 0) { showToast('没有错题可重做'); return; }
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-redo').classList.add('active');
+  const list = document.getElementById('redoList');
+  list.innerHTML = wrongQs.map((q,i) => `
+    <div class="question-card" id="redo_card_${q.id}">
+      <div class="q-header">
+        <span class="q-type ${q.type==='fill'?'fill':'single'}">${q.type==='single'?'单选题':q.type==='multi'?'多选题':q.type==='tf'?'判断题':'填空题'}</span>
+        <span style="color:#e53935;font-weight:600">已错 ${q.wrongCount} 次</span>
+        <span class="q-num">第${i+1}/${wrongQs.length}题</span>
+      </div>
+      <div class="q-text">${q.question.replace(/\n/g,'<br>')}</div>
+      ${renderRedoAnswerArea(q)}
+      <div class="result-box" id="redo_result_${q.id}"></div>
+    </div>`).join('');
+}
+
+function renderRedoAnswerArea(q) {
+  if (q.type === 'single') {
+    return `<ul class="q-options">${q.options.map((opt,i) => {
+      const l = String.fromCharCode(65+i);
+      return `<li class="q-option" data-qid="${q.id}" data-letter="${l}" onclick="redoSelect(this,'${q.id}','${l}','single')"><span class="letter">${l}</span>${opt.replace(/^[A-E]\.\s*/,'')}</li>`;
+    }).join('')}</ul>`;
+  } else if (q.type === 'tf') {
+    return `<ul class="q-options"><li class="q-option" data-qid="${q.id}" data-letter="T" onclick="redoSelect(this,'${q.id}','T','tf')"><span class="letter">✓</span>正确</li><li class="q-option" data-qid="${q.id}" data-letter="F" onclick="redoSelect(this,'${q.id}','F','tf')"><span class="letter">✗</span>错误</li></ul>`;
+  } else if (q.type === 'multi') {
+    return `<ul class="q-options">${q.options.map((opt,i) => {
+      const l = String.fromCharCode(65+i);
+      return `<li class="q-option" data-qid="${q.id}" data-letter="${l}" onclick="redoSelect(this,'${q.id}','${l}','multi')"><span class="letter">${l}</span>${opt.replace(/^[A-E]\.\s*/,'')}</li>`;
+    }).join('')}</ul>`;
+  } else {
+    return `<input type="text" id="redo_fill_${q.id}" placeholder="请输入答案" style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;font-size:15px;margin-top:8px">`;
+  }
+}
+
+function redoSelect(el, qid, letter, type) {
+  if (redoSubmitted[qid]) return;
+  if (type === 'single' || type === 'tf') {
+    el.parentElement.querySelectorAll('.q-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    redoAnswers[qid] = letter;
+  } else if (type === 'multi') {
+    el.classList.toggle('selected');
+    const sel = []; el.parentElement.querySelectorAll('.q-option.selected').forEach(o => sel.push(o.dataset.letter));
+    redoAnswers[qid] = sel.sort().join('');
+  }
+}
+
+function submitAllRedo() {
+  const wrongQs = getWrongQuestions();
+  let submitted = 0;
+  wrongQs.forEach(q => {
+    if (q.type === 'fill') {
+      const inp = document.getElementById('redo_fill_' + q.id);
+      if (inp && inp.value.trim()) redoAnswers[q.id] = inp.value.trim();
+    }
+    if (redoSubmitted[q.id]) { submitted++; return; }
+    const ua = redoAnswers[q.id];
+    if (!ua) return;
+    let isCorrect;
+    if (q.type === 'multi') isCorrect = (ua === q.answer);
+    else if (q.type === 'fill') isCorrect = (ua.replace(/\s/g,'').toUpperCase() === q.answer.replace(/\s/g,'').toUpperCase());
+    else isCorrect = (ua === q.answer);
+    redoSubmitted[q.id] = { isCorrect, userAnswer: ua };
+    submitted++;
+    const data = getData();
+    if (isCorrect) {
+      data.progress[q.id] = { answered: true, correct: true, lastDate: new Date().toISOString() };
+      data.stats.totalCorrect++;
+      delete data.wrongBook[q.id];
+    } else {
+      data.wrongBook[q.id].wrongCount++;
+      data.wrongBook[q.id].history.push({ date: new Date().toISOString(), userAnswer: ua });
+    }
+    saveData(data);
+    const rb = document.getElementById('redo_result_' + q.id);
+    if (rb) {
+      rb.className = 'result-box show ' + (isCorrect ? 'correct' : 'wrong');
+      rb.innerHTML = `${isCorrect?'✅ 答对了！已从错题库移除':'❌ 又错了！累计错误'+(data.wrongBook[q.id]?.wrongCount||0)+'次'}<div class="explanation"><strong>正确答案：</strong>${formatAnswer(q)}<br><strong>解析：</strong>${q.explanation||'暂无解析'}</div>`;
+    }
+    document.querySelectorAll(`.q-option[data-qid="${q.id}"]`).forEach(opt => {
+      opt.style.pointerEvents = 'none';
+      const l = opt.dataset.letter;
+      if (q.type==='multi') { if(q.answer.includes(l)) opt.classList.add('correct'); if(ua.includes(l)&&!q.answer.includes(l)) opt.classList.add('wrong'); }
+      else { if(l===q.answer) opt.classList.add('correct'); if(l===ua&&l!==q.answer) opt.classList.add('wrong'); }
+    });
+  });
+  updateWrongBadge(); renderStats();
+  if (submitted===0) showToast('请先选择答案'); else showToast(`已提交${submitted}题，错题库剩${Object.keys(getData().wrongBook).length}题`);
+}
+
+function exitRedo() {
+  redoMode = false; redoAnswers = {}; redoSubmitted = {};
+  switchSubview('wrong');
+}
+
+function updateRedoCardUI(qid, isCorrect) {
+  // Simplified: just show a checkmark
+}
+
+// ==================== WRONG BOOK ====================
+function renderWrong() {
+  const wrongQs = getWrongQuestions();
+  const list = document.getElementById('wrongList');
+  const empty = document.getElementById('wrongEmpty');
+  if (wrongQs.length === 0) {
+    list.innerHTML = ''; empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    list.innerHTML = wrongQs.map(q => `<div class="wrong-item">
+      <div class="w-info"><div class="w-chapter">${q.chapterName} · ${q.type==='single'?'单选':q.type==='tf'?'判断':'填空'}</div><div class="w-text">${q.question.substring(0,60)}...</div></div>
+      <div class="w-count">❌ ${q.wrongCount}次</div>
+      <button class="btn btn-outline btn-sm" onclick="viewWrongDetail('${q.id}')">查看</button>
+      <button class="btn btn-danger btn-sm" onclick="removeWrong('${q.id}')">移除</button></div>`).join('');
+  }
+  updateWrongBadge();
+}
+
+function updateWrongBadge() {
+  const data = getData();
+  const count = Object.keys(data.wrongBook).length;
+  const badge = document.getElementById('wrongBadge');
+  if (count > 0) { badge.style.display = 'inline-block'; badge.textContent = count; }
+  else { badge.style.display = 'none'; }
+}
+
+function viewWrongDetail(qid) {
+  const q = getQuestions().find(q => q.id === qid);
+  if (!q) return;
+  const data = getData();
+  const wb = data.wrongBook[qid];
+  const overlay = document.createElement('div');
+  overlay.className = 'overlay';
+  overlay.innerHTML = `<div class="modal">
+    <h3>📋 错题详情</h3>
+    <div style="font-size:13px;color:#666;margin:8px 0">${q.chapterName} · 累计错误 ${wb.wrongCount} 次</div>
+    <div style="font-size:16px;line-height:1.7;margin:12px 0">${q.question.replace(/\n/g,'<br>')}</div>
+    ${q.options?q.options.map(o=>'<div style="padding:2px 0">'+o+'</div>').join(''):''}
+    <div style="background:#e8f5e9;padding:10px;border-radius:8px;margin:8px 0"><strong>正确答案：</strong>${formatAnswer(q)}</div>
+    <div style="color:#888;font-size:13px;margin:8px 0">${q.explanation||'暂无解析'}</div>
+    <div style="font-size:12px;color:#aaa">错误记录：${(wb.history||[]).map((h,i)=>`<div>第${i+1}次·${new Date(h.date).toLocaleString()}·你的答案:${h.userAnswer}</div>`).join('')}</div>
+    <button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="this.closest('.overlay').remove()">关闭</button></div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if(e.target===overlay) overlay.remove(); });
+}
+
+function removeWrong(qid) {
+  const data = getData();
+  delete data.wrongBook[qid];
+  saveData(data); renderWrong(); updateWrongBadge(); showToast('已移除');
+}
+
+function clearWrong() {
+  if (!confirm('确定清空当前模块所有错题记录？')) return;
+  const data = getData(); data.wrongBook = {};
+  saveData(data); renderWrong(); updateWrongBadge(); showToast('已清空');
+}
+
+function exportWrong() {
+  const wrongQs = getWrongQuestions();
+  const data = getData();
+  let text = `程序设计基础（C语言）${getModuleLabel()}错题库\n${'='.repeat(50)}\n\n`;
+  wrongQs.forEach((q,i) => {
+    text += `【${i+1}】${q.question}\n`;
+    if (q.options) text += q.options.join('\n') + '\n';
+    text += `正确答案：${formatAnswer(q)}\n错误次数：${q.wrongCount}\n解析：${q.explanation||'暂无'}\n${'-'.repeat(40)}\n`;
+  });
+  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `C语言${getModuleLabel()}错题库_${new Date().toISOString().slice(0,10)}.txt`;
+  a.click(); URL.revokeObjectURL(url); showToast('已导出');
+}
+
+// ==================== STATS ====================
+function renderStats() {
+  const data = getData();
+  const qs = getQuestions();
+  const total = qs.length;
+  const answered = Object.keys(data.progress).filter(k => data.progress[k]?.answered).length;
+  const correct = Object.keys(data.progress).filter(k => data.progress[k]?.correct).length;
+  const accuracy = answered > 0 ? Math.round(correct / answered * 100) : 0;
+  const wrongCount = Object.keys(data.wrongBook).length;
+
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">总题目数</div></div>
+    <div class="stat-card"><div class="stat-num">${answered}</div><div class="stat-label">已作答</div><div class="progress-bar"><div class="fill blue" style="width:${total>0?answered/total*100:0}%"></div></div></div>
+    <div class="stat-card"><div class="stat-num">${accuracy}%</div><div class="stat-label">正确率</div></div>
+    <div class="stat-card warn"><div class="stat-num">${wrongCount}</div><div class="stat-label">错题数</div></div>`;
+
+  const chs = getChapters();
+  document.getElementById('chapterStats').innerHTML = chs.map(ch => {
+    const cqs = qs.filter(q => q.chapter === ch.num);
+    let ans=0, corr=0;
+    cqs.forEach(q => { if(data.progress[q.id]?.answered){ans++;if(data.progress[q.id].correct)corr++;} });
+    const pct = cqs.length>0?Math.round(ans/cqs.length*100):0;
+    const cpct = ans>0?Math.round(corr/ans*100):0;
+    return `<div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0;gap:12px">
+      <div style="width:140px;font-size:14px;font-weight:500;flex-shrink:0">第${ch.num}章 ${ch.title}</div>
+      <div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12px;color:#888;margin-bottom:2px"><span>完成 ${ans}/${cqs.length}</span><span>正确率 ${cpct}%</span></div>
+      <div class="progress-bar"><div class="fill ${cpct>=80?'green':cpct>=50?'blue':'red'}" style="width:${pct}%"></div></div></div></div>`;
+  }).join('');
+}
+
+// ==================== NAVIGATION ====================
+function startChapter(num) {
+  currentChapter = num;
+  document.getElementById('chapterFilter').value = num;
+  practicePage = 1;
+  switchSubview('practice');
+}
+
+function goPage(page) {
+  practicePage = page;
+  renderPractice();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateChapterFilter() {
+  const chs = getChapters();
+  const sel = document.getElementById('chapterFilter');
+  sel.innerHTML = '<option value="all">全部章节</option>' + chs.map(ch => `<option value="${ch.num}">第${ch.num}章 ${ch.title} (${ch.count}题)</option>`).join('');
+  sel.value = currentChapter === 'all' ? 'all' : currentChapter;
+}
+
+// ==================== INIT ====================
+function init() {
+  // Module tab clicks
+  document.querySelectorAll('.module-tab').forEach(tab => {
+    tab.addEventListener('click', () => switchModule(tab.dataset.module));
+  });
+  // Sub tab clicks
+  document.querySelectorAll('.sub-tab').forEach(tab => {
+    tab.addEventListener('click', () => switchSubview(tab.dataset.subview));
+  });
+  // Chapter filter
+  document.getElementById('chapterFilter').addEventListener('change', e => {
+    currentChapter = e.target.value === 'all' ? 'all' : parseInt(e.target.value);
+    practicePage = 1; renderPractice();
+  });
+
+  updateChapterFilter();
+  switchModule('real');
+  updateWrongBadge();
+  console.log('✅ 双模块错题库已就绪');
+  console.log(`📋 真题: ${realQuestions.length}题 | 📝 模拟题: ${practiceQuestions.length}题`);
+  console.log('💡 真题和模拟题各有独立的错题库和进度统计');
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
